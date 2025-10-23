@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPS Library Inquiry System</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .terminal {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .prompt {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .input-line {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .prompt-text {
+            margin-right: 8px;
+        }
+        
+        input {
+            background: transparent;
+            border: none;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            outline: none;
+            flex-grow: 1;
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background-color: #00ff00;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .apple-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .apple-image {
+            max-width: 150px;
+            filter: brightness(0) invert(0.2);
+            transition: filter 0.5s;
+        }
+        
+        .apple-image.revealed {
+            filter: brightness(0) invert(1);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .response {
+            color: #ff5555;
+            margin-top: 10px;
+        }
+        
+        .success {
+            color: #00ff00;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid #00ff00;
+            white-space: nowrap;
+            margin: 0;
+            animation: typing 3.5s steps(40, end);
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal">
+        <div class="prompt">> Welcome to the SPS Library Inquiry System.</div>
+        <div class="prompt">> To locate your resource, please enter the passphrase.</div>
+        
+        <div class="apple-container">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSIjMDBmZjAwIiBkPSJNNTAuNSAyMC4zQzQ1LjIgMTUuMSAzOC4xIDEzIDMwLjUgMTNjLTcuNiAwLTE0LjcgMi4xLTIwIDEwLjYtNS4zIDguNS01LjMgMjEuNSAwIDMwIDUuMyA4LjUgMTIuNCAxMC42IDIwIDEwLjYgNy42IDAgMTQuNy0yLjEgMjAtMTAuNiA1LjMtOC41IDUuMy0yMS41IDAtMzB6TTMwLjUgMTguNWM2LjYgMCAxMi44IDIuMiAxNy4xIDYuNCA0LjMgNC4yIDYuNSAxMC40IDYuNSAxNy4xIDAgNi42LTIuMiAxMi44LTYuNSAxNy4xLTQuMyA0LjItMTAuNSA2LjQtMTcuMSA2LjQtNi42IDAtMTIuOC0yLjItMTcuMS02LjQtNC4zLTQuMi02LjUtMTAuNC02LjUtMTcuMSAwLTYuNyAyLjItMTIuOSA2LjUtMTcuMSA0LjMtNC4yIDEwLjUtNi40IDE3LjEtNi40eiIvPjxsaW5lIHgxPSI0MCIgeTE9IjMwIiB4Mj0iNjAiIHkyPSI3MCIgc3Ryb2tlPSIjMDBmZjAwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=" alt="Apple with arrow" class="apple-image" id="appleImage">
+        </div>
+        
+        <div class="input-line">
+            <span class="prompt-text">> Passphrase:</span>
+            <input type="text" id="passphraseInput" autocomplete="off" autofocus>
+            <div class="cursor"></div>
+        </div>
+        
+        <div id="response" class="response"></div>
+        
+        <div id="successMessage" class="hidden">
+            <div class="prompt success">> Access Granted. Querying archival database...</div>
+            <div class="prompt success hidden" id="line2">> Resource located. Physical coordinates follow.</div>
+            <div class="prompt success hidden" id="line3">> The Zero Point is marked by the man who first measured it.</div>
+            <div class="prompt success hidden" id="line4">> Find him where silent knowledge waits.</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const input = document.getElementById('passphraseInput');
+            const response = document.getElementById('response');
+            const appleImage = document.getElementById('appleImage');
+            const successMessage = document.getElementById('successMessage');
+            const line2 = document.getElementById('line2');
+            const line3 = document.getElementById('line3');
+            const line4 = document.getElementById('line4');
+            
+            let wrongAttempt = false;
+            
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const passphrase = input.value.trim().toUpperCase();
+                    
+                    if (passphrase === 'NEWTONS FLAMING LASER SWORD') {
+                        // Correct passphrase
+                        input.disabled = true;
+                        response.textContent = '';
+                        successMessage.classList.remove('hidden');
+                        
+                        // Reveal lines with delays
+                        setTimeout(() => {
+                            line2.classList.remove('hidden');
+                            line2.classList.add('typewriter');
+                        }, 3000);
+                        
+                        setTimeout(() => {
+                            line3.classList.remove('hidden');
+                            line3.classList.add('typewriter');
+                        }, 6000);
+                        
+                        setTimeout(() => {
+                            line4.classList.remove('hidden');
+                            line4.classList.add('typewriter');
+                        }, 9000);
+                    } else {
+                        // Wrong passphrase
+                        response.textContent = '> Incorrect. The answer is not in a book of fiction.';
+                        
+                        if (!wrongAttempt) {
+                            // Reveal the apple image on first wrong attempt
+                            appleImage.classList.add('revealed');
+                            wrongAttempt = true;
+                        }
+                        
+                        // Clear input for another attempt
+                        input.value = '';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
