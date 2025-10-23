@@ -12,13 +12,16 @@
             margin: 0;
             padding: 20px;
             height: 100vh;
-            overflow: hidden;
+            overflow: auto;
+            box-sizing: border-box;
         }
         
         .terminal {
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
         }
         
         .prompt {
@@ -118,6 +121,9 @@
             animation: blink 0.5s step-end infinite;
             vertical-align: middle;
         }
+        .verse1 {
+            color: white;
+        }
 
 @keyframes blink {
     50% { opacity: 0; }
@@ -178,10 +184,10 @@
             <div class="prompt success hidden" id="line6">> ...</div><br>
             <div class="prompt success hidden" id="line7">> The location got converted into this riddle....</div><br>
             <div class="prompt success hidden" id="line8">> Solve this riddle to get what you desire.</div><br>
-            <div class="prompt success hidden" id="line9">> Upon this board where ideas take flight,</div><br>
-            <div class="prompt success hidden" id="line10">> I hold the charge, yet produce no light.</div><br>
-            <div class="prompt success hidden" id="line11">> My value is fixed, though my name may swap,</div><br>
-            <div class="prompt success hidden" id="line12">> Find where I'm pinned, and the search will stop.</div><br>
+            <div class="prompt verse1 success hidden" id="line9">> Upon this board where ideas take flight,</div><br>
+            <div class="prompt verse1 success hidden" id="line10">> I hold the charge, yet produce no light.</div><br>
+            <div class="prompt verse1 success hidden" id="line11">> My value is fixed, though my name may swap,</div><br>
+            <div class="prompt verse1 success hidden" id="line12">> Find where I'm pinned, and the search will stop.</div><br>
         </div>
     </div>
 
