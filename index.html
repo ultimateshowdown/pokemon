@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SPS Library Inquiry System</title>
+    <title>Historic Star Wars</title>
     <style>
         body {
-            background-color: #0a0a0a;
+            background-color: #000000ff;
             color: #00ff00;
             font-family: 'Courier New', monospace;
             margin: 0;
@@ -38,7 +38,7 @@
         
         input {
             background: transparent;
-            border: none;
+            border: 1px solid white;
             color: #00ff00;
             font-family: 'Courier New', monospace;
             font-size: 16px;
@@ -46,15 +46,15 @@
             flex-grow: 1;
         }
         
-        .cursor {
+        /* .cursor {
             display: inline-block;
             width: 8px;
             height: 16px;
             background-color: #00ff00;
             margin-left: 2px;
-            animation: blink 1s infinite;
+            animation: blink 0.2004s infinite;
         }
-        
+         */
         @keyframes blink {
             0%, 50% { opacity: 1; }
             51%, 100% { opacity: 0; }
@@ -67,12 +67,12 @@
         
         .apple-image {
             max-width: 150px;
-            filter: brightness(0) invert(0.2);
+            filter: opacity(0);
             transition: filter 0.5s;
         }
         
         .apple-image.revealed {
-            filter: brightness(0) invert(1);
+            filter: opacity(1);
         }
         
         .hidden {
@@ -89,27 +89,73 @@
         }
         
         .typewriter {
+            display: inline-block;
+            position: relative;
             overflow: hidden;
+            white-space: normal; /* allows wrapping */
+            word-wrap: break-word;
+            vertical-align: bottom;
             border-right: 2px solid #00ff00;
-            white-space: nowrap;
-            margin: 0;
             animation: typing 3.5s steps(40, end);
+            max-width: 100%; /* prevent overflow */
         }
-        
-        @keyframes typing {
-            from { width: 0; }
-            to { width: 100%; }
+        .typewriter.short {
+            animation: typingShort 1.5s steps(20, end);
         }
+        .typewriter.medium {
+            animation: typingMedium 3s steps(40, end);
+        }
+        .typewriter.long {
+            animation: typingLong 5s steps(60, end);
+        }
+        .typewriter::after {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background-color: #00ff00;
+            margin-left: 2px;
+            animation: blink 0.5s step-end infinite;
+            vertical-align: middle;
+        }
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+@keyframes typingShort {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+@keyframes typingMedium {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+@keyframes typingLong {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+
+/* Adjust the typing animation */
+@keyframes typing {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+@media (max-width: 600px) {
+    .terminal {
+        padding: 10px;
+    }
+    .typewriter {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+}
+
     </style>
 </head>
 <body>
     <div class="terminal">
-        <div class="prompt">> Welcome to the SPS Library Inquiry System.</div>
-        <div class="prompt">> To locate your resource, please enter the passphrase.</div>
-        
-        <div class="apple-container">
-            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSIjMDBmZjAwIiBkPSJNNTAuNSAyMC4zQzQ1LjIgMTUuMSAzOC4xIDEzIDMwLjUgMTNjLTcuNiAwLTE0LjcgMi4xLTIwIDEwLjYtNS4zIDguNS01LjMgMjEuNSAwIDMwIDUuMyA4LjUgMTIuNCAxMC42IDIwIDEwLjYgNy42IDAgMTQuNy0yLjEgMjAtMTAuNiA1LjMtOC41IDUuMy0yMS41IDAtMzB6TTMwLjUgMTguNWM2LjYgMCAxMi44IDIuMiAxNy4xIDYuNCA0LjMgNC4yIDYuNSAxMC40IDYuNSAxNy4xIDAgNi42LTIuMiAxMi44LTYuNSAxNy4xLTQuMyA0LjItMTAuNSA2LjQtMTcuMSA2LjQtNi42IDAtMTIuOC0yLjItMTcuMS02LjQtNC4zLTQuMi02LjUtMTAuNC02LjUtMTcuMSAwLTYuNyAyLjItMTIuOSA2LjUtMTcuMSA0LjMtNC4yIDEwLjUtNi40IDE3LjEtNi40eiIvPjxsaW5lIHgxPSI0MCIgeTE9IjMwIiB4Mj0iNjAiIHkyPSI3MCIgc3Ryb2tlPSIjMDBmZjAwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=" alt="Apple with arrow" class="apple-image" id="appleImage">
-        </div>
+        <div class="prompt">> Welcome to 2004</div>
+        <div class="prompt">> To get the hint, please enter the passphrase.</div>
         
         <div class="input-line">
             <span class="prompt-text">> Passphrase:</span>
@@ -118,12 +164,24 @@
         </div>
         
         <div id="response" class="response"></div>
-        
+
+        <div class="apple-container">
+            <img src="appleandsword.jpg" alt="Apple with arrow" class="apple-image" id="appleImage">
+        </div>
+
         <div id="successMessage" class="hidden">
             <div class="prompt success">> Access Granted. Querying archival database...</div>
-            <div class="prompt success hidden" id="line2">> Resource located. Physical coordinates follow.</div>
-            <div class="prompt success hidden" id="line3">> The Zero Point is marked by the man who first measured it.</div>
-            <div class="prompt success hidden" id="line4">> Find him where silent knowledge waits.</div>
+            <div class="prompt success hidden" id="line2">> Resource located. Location Incoming....</div><br>
+            <div class="prompt success hidden" id="line3">> Waiting....</div><br>
+            <div class="prompt success hidden" id="line4">> Uhh...No....</div><br>
+            <div class="prompt success hidden" id="line5">> Data got encrypted. 😔😔</div><br>
+            <div class="prompt success hidden" id="line6">> ...</div><br>
+            <div class="prompt success hidden" id="line7">> The location got converted into this riddle....</div><br>
+            <div class="prompt success hidden" id="line8">> Solve this riddle to get what you desire.</div><br>
+            <div class="prompt success hidden" id="line9">> Upon this board where ideas take flight,</div><br>
+            <div class="prompt success hidden" id="line10">> I hold the charge, yet produce no light.</div><br>
+            <div class="prompt success hidden" id="line11">> My value is fixed, though my name may swap,</div><br>
+            <div class="prompt success hidden" id="line12">> Find where I'm pinned, and the search will stop.</div><br>
         </div>
     </div>
 
@@ -136,14 +194,21 @@
             const line2 = document.getElementById('line2');
             const line3 = document.getElementById('line3');
             const line4 = document.getElementById('line4');
-            
+            const line5 = document.getElementById('line5');
+            const line6 = document.getElementById('line6');
+            const line7 = document.getElementById('line7');
+            const line8 = document.getElementById('line8');
+            const line9 = document.getElementById('line9');
+            const line10 = document.getElementById('line10');
+            const line11 = document.getElementById('line11');
+            const line12 = document.getElementById('line12');
             let wrongAttempt = false;
             
             input.addEventListener('keypress', function(e) {
                 if (e.key === 'Enter') {
                     const passphrase = input.value.trim().toUpperCase();
                     
-                    if (passphrase === 'NEWTONS FLAMING LASER SWORD') {
+                    if (passphrase === "NEWTON'S FLAMING LASER SWORD") {
                         // Correct passphrase
                         input.disabled = true;
                         response.textContent = '';
@@ -164,10 +229,42 @@
                             line4.classList.remove('hidden');
                             line4.classList.add('typewriter');
                         }, 9000);
+                        setTimeout(() => {
+                            line5.classList.remove('hidden');
+                            line5.classList.add('typewriter');
+                        }, 12000);
+                        setTimeout(() => {
+                            line6.classList.remove('hidden');
+                            line6.classList.add('typewriter');
+                        }, 15000);
+                        setTimeout(() => {
+                            line7.classList.remove('hidden');
+                            line7.classList.add('typewriter');
+                        }, 18000);
+                        setTimeout(() => {
+                            line8.classList.remove('hidden');
+                            line8.classList.add('typewriter');
+                        }, 21000);
+                        setTimeout(() => {
+                            line9.classList.remove('hidden');
+                            line9.classList.add('typewriter');
+                        }, 24000);
+                        setTimeout(() => {
+                            line10.classList.remove('hidden');
+                            line10.classList.add('typewriter');
+                        }, 27000);
+                        setTimeout(() => {
+                            line11.classList.remove('hidden');
+                            line11.classList.add('typewriter');
+                        }, 30000);
+                        setTimeout(() => {
+                            line12.classList.remove('hidden');
+                            line12.classList.add('typewriter');
+                        }, 33000);
                     } else {
                         // Wrong passphrase
-                        response.textContent = '> Incorrect. The answer is not in a book of fiction.';
-                        
+                        response.textContent = "> Incorrect. Here is your reward for trying:\n https://en.wikipedia.org/wiki/Mike_Alder";
+
                         if (!wrongAttempt) {
                             // Reveal the apple image on first wrong attempt
                             appleImage.classList.add('revealed');
